@@ -112,10 +112,6 @@ This web map integrates publicly available spatial datasets from Latvian state e
 - Ievērojot Latvijas Republikas normatīvos aktus, ierobežotas pieejamības dati (piemēram, īpaši aizsargājamo sugu atradņu precīzas koordinātes vai nepubliski ģeoloģiskās izpētes pārskati) netiek publicēti.
 - Visas tiesības uz sākotnējām datu kopām pieder Dabas aizsardzības pārvaldei, LVĢMC un attiecīgajiem datu autoriem.
 
-### Data Processing
-
-The original spatial datasets were processed to identify overlapping and non-overlapping areas. The resulting geometries were exported to GeoJSON for interactive web visualization.
-
 ### Basemap
 
 © OpenStreetMap contributors.
