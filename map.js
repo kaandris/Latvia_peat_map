@@ -9,6 +9,13 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">' +
         'OpenStreetMap</a> contributors'
+
+    map.attributionControl.addAttribution(
+    'Data: <a href="https://ozols.gov.lv/">DAP OZOLS</a>'
+);
+    map.attributionControl.addAttribution(
+    '<a href="https://videscentrs.lvgmc.lv/">LVĢMC</a>'
+);
 }).addTo(map);
 
 // 2. Define the three categories and their original colors.
