@@ -1,16 +1,84 @@
 # Latvia peat deposit overlap — readable Leaflet source
 
-Open (https://kaandris.github.io/Latvia_peat_map/) to view the map.
+To view the map open: https://kaandris.github.io/Latvia_peat_map/.
 
-- index.html: page structure
-- styles.css: visual styling
-- map.js: map initialization, basemap, polygon styling, popups, hover effects, extent, legend
-- overlap-data.js: original exported polygons as a GeoJSON FeatureCollection in a JavaScript variable (avoids local-file fetch restrictions)
-- vendor/: original Leaflet 1.3.1 JavaScript and CSS, kept separate
+## Map Functionality
 
-The original area values are preserved as display strings, not recalculated. GeoJSON stores longitude first; Leaflet's usual LatLng arrays are latitude first. Category colors and hover settings are from the supplied export.
+The interactive web map displays the spatial relationship
+between peat deposits and protected nature areas in Latvia.
 
-Leaflet docs: https://leafletjs.com/examples-v1/quick-start/ and https://leafletjs.com/reference-1.3.4.html (same 1.x API family).
+The map distinguishes three spatial categories:
+
+- Peat deposit only
+- Protected area only
+- Overlapping area
+
+Interactive pop-ups provide area statistics and additional
+attributes from the original spatial datasets.
+
+### Peat deposit information
+
+- Deposit name
+- Deposit number
+- Category
+
+### Protected area information
+
+- Protected area name
+- Protection category
+- Natura 2000 status
+- Legal act
+
+Multiple protected areas and nested protection zones can be
+identified at a single clicked location.
+
+## Methodology
+
+1. Preparation of source spatial datasets in GeoPackage format.
+2. Spatial overlay analysis and area calculations using R
+   and the sf package.
+3. Classification of geometries into three spatial categories.
+4. Export of analytical results to GeoJSON.
+5. Export of original peat deposit and protected area geometries
+   with selected attributes.
+6. Interactive web map visualisation using Leaflet.js.
+7. Point-in-polygon analysis using Turf.js to retrieve source
+   attributes at the selected map location.
+
+The original protected area geometries are preserved to retain
+nested and overlapping protection zones.
+
+## Technologies Used
+
+- QGIS — spatial data preparation
+- R / sf — spatial analysis and data processing
+- GeoPackage — source spatial data format
+- GeoJSON — web map data format
+- HTML, CSS and JavaScript — web development
+- Leaflet.js — interactive web mapping
+- Turf.js — client-side spatial queries
+- OpenStreetMap — basemap
+- GitHub Pages — web map hosting
+
+## AI-Assisted Development
+
+This project was developed with assistance from ChatGPT
+as part of the Next Move GIS Challenge.
+
+AI assistance was used for:
+
+- Developing and refining the spatial analysis workflow.
+- Generating and troubleshooting R and JavaScript code.
+- Integrating Leaflet.js and Turf.js functionality.
+- Improving the dashboard design and user experience.
+- Preparing project documentation.
+
+The project concept, dataset selection, analytical decisions,
+implementation, testing and interpretation of results remained
+the responsibility of the project author.
+
+AI-generated suggestions and code were reviewed and adapted
+to the specific requirements of the project.
 
 ## Data Sources & Attribution / Datu avoti un atsauces
 
