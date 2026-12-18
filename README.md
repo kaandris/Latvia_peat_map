@@ -1,6 +1,6 @@
 # Latvia peat deposit overlap — readable Leaflet source
 
-Open index.html in your browser. Keep the files together in their original folders. Internet access is needed for CARTO's background tiles, but not for Leaflet or the embedded polygon dataset.
+Open (https://kaandris.github.io/Latvia_peat_map/) to view the map.
 
 - index.html: page structure
 - styles.css: visual styling

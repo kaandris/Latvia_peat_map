@@ -45,6 +45,39 @@ function polygonStyle(feature) {
 function onEachFeature(feature, layer) {
     const { category, area_ha } = feature.properties;
 
+    function attachPopupDetails(layer) {
+    const popup = layer.getPopup();
+    const originalContent = popup.getContent();
+
+    let clickId = 0;
+
+    layer.on("click", async function (e) {
+        const currentClick = ++clickId;
+
+        popup.setContent(
+            originalContent + "<hr>Loading details..."
+        );
+
+        try {
+            const details = await getLocationDetails(e.latlng);
+
+            if (currentClick === clickId) {
+                popup.setContent(originalContent + details);
+            }
+
+        } catch (error) {
+            console.error(error);
+
+            if (currentClick === clickId) {
+                popup.setContent(
+                    originalContent +
+                    "<hr>Could not load additional information."
+                );
+            }
+        }
+    });
+}
+
     // Preserve the area (in hectares) as displayed in the original export.
     layer.bindPopup(
         '<div class="feature-popup">' +
@@ -52,6 +85,8 @@ function onEachFeature(feature, layer) {
         '<br><strong>Area:</strong> ' + area_ha + ' ha' +
         '</div>'
     );
+
+    attachPopupDetails(layer);
 
     layer.on({
         mouseover(event) {
