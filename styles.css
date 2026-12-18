@@ -1,0 +1,90 @@
+/* Page layout and custom map styling. Leaflet's own CSS is in vendor/. */
+:root {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #172b35;
+    background: #f0f3f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-header {
+    padding: 16px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #dfe5e8;
+}
+
+.map-header h1 {
+    margin: 0;
+    font-size: clamp(18px, 2.5vw, 24px);
+    line-height: 1.35;
+    font-weight: 650;
+}
+
+.map-header p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #50636d;
+}
+
+#map {
+    flex: 1;
+    min-height: 0;
+    background: #e8edef;
+}
+
+.map-legend {
+    min-width: 154px;
+    padding: 12px 14px;
+    border: 1px solid #dce3e6;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 12px rgb(23 43 53 / 12%);
+    font: 13px/1.5 system-ui, sans-serif;
+    color: #172b35;
+}
+
+.map-legend strong {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 650;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.legend-swatch {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+    border: 1px solid rgb(0 0 0 / 12%);
+}
+
+.feature-popup {
+    font: 13px/1.7 system-ui, sans-serif;
+}
+
+@media (max-width: 480px) {
+    .map-header {
+        padding: 12px 14px;
+    }
+
+    .map-legend {
+        min-width: 132px;
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}

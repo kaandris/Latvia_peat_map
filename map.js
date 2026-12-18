@@ -1,0 +1,102 @@
+"use strict";
+
+// 1. Create the map and add the CARTO Positron basemap.
+//    Leaflet uses [latitude, longitude] for map locations.
+const map = L.map("map");
+
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">' +
+        'OpenStreetMap</a> contributors'
+}).addTo(map);
+
+// 2. Define the three categories and their original colors.
+//    This single object controls both the polygons and the legend.
+const categoryColors = {
+    "A only": "#60A5FA",
+    "B only": "#FBBF24",
+    "Overlap": "#22C55E"
+};
+
+// 3. Style each polygon according to its category.
+function polygonStyle(feature) {
+    return {
+        color: "#555555",
+        weight: 1,
+        opacity: 0.5,
+        fillColor: categoryColors[feature.properties.category],
+        fillOpacity: 0.75
+    };
+}
+
+// 4. Set up popups and hover effects for each feature.
+function onEachFeature(feature, layer) {
+    const { category, area_ha } = feature.properties;
+
+    // Preserve the area (in hectares) as displayed in the original export.
+    layer.bindPopup(
+        '<div class="feature-popup">' +
+        '<strong>Category:</strong> ' + category +
+        '<br><strong>Area:</strong> ' + area_ha + ' ha' +
+        '</div>'
+    );
+
+    layer.on({
+        mouseover(event) {
+            event.target.setStyle({ weight: 3, fillOpacity: 0.9 });
+            event.target.bringToFront();
+        },
+        mouseout(event) {
+            overlapLayer.resetStyle(event.target);
+        }
+    });
+}
+
+// 5. Load and display GeoJSON data
+const overlapLayer = L.geoJSON(null, {
+    style: polygonStyle,
+    onEachFeature: onEachFeature
+}).addTo(map);
+
+fetch("overlap-data.geojson")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Unable to load GeoJSON");
+        }
+        return response.json();
+    })
+    .then(data => {
+        overlapLayer.addData(data);
+
+        // Zoom to the extent of the geographic data
+        map.fitBounds(overlapLayer.getBounds());
+    })
+    .catch(error => {
+        console.error("Error loading GeoJSON:", error);
+    });
+
+// Zoom to the full extent of the original data.
+map.fitBounds(overlapLayer.getBounds());
+
+// 6. Add a legend using a standard Leaflet control.
+const legend = L.control({ position: "bottomright" });
+
+legend.onAdd = function () {
+    const container = L.DomUtil.create("div", "map-legend");
+    container.innerHTML = "<strong>Overlap categories</strong>";
+
+    Object.entries(categoryColors).forEach(([category, color]) => {
+        const row = L.DomUtil.create("div", "legend-row", container);
+        const swatch = L.DomUtil.create("span", "legend-swatch", row);
+        swatch.style.backgroundColor = color;
+
+        const label = L.DomUtil.create("span", "", row);
+        label.textContent = category;
+    });
+
+    L.DomEvent.disableClickPropagation(container);
+    return container;
+};
+
+legend.addTo(map);
