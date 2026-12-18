@@ -9,14 +9,18 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">' +
         'OpenStreetMap</a> contributors'
-
-    map.attributionControl.addAttribution(
-    'Data: <a href="https://ozols.gov.lv/">DAP OZOLS</a>'
-);
-    map.attributionControl.addAttribution(
-    '<a href="https://videscentrs.lvgmc.lv/">LVĢMC</a>'
-);
 }).addTo(map);
+
+// Spatial data attributions
+map.attributionControl.addAttribution(
+    'Nature data: <a href="https://ozols.gov.lv" target="_blank">' +
+    'Nature Conservation Agency (OZOLS)</a>'
+);
+
+map.attributionControl.addAttribution(
+    'Subsoil data: <a href="https://lvgmc.lv" target="_blank">' +
+    'LEGMC Subsoil IS</a> (2026)'
+);
 
 // 2. Define the three categories and their original colors.
 //    This single object controls both the polygons and the legend.
