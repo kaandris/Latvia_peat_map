@@ -50,34 +50,85 @@ async function getLocationDetails(latlng) {
         turf.booleanPointInPolygon(point, feature)
     );
 
-    let html = "";
+    let html = `<div class="popup-details">`;
 
-    // Peat deposit information
-    peatMatches.forEach(feature => {
-        const p = feature.properties;
-
-        html += `
-            <hr>
-            <b>Peat deposit</b><br>
-            Name: ${safeValue(p.nosaukums)}<br>
-            Number: ${safeValue(p.numurs)}<br>
-            Category: ${safeValue(p.kategorija)}
-        `;
-    });
-
-    // Protected area information
-    protectedMatches.forEach(feature => {
-        const p = feature.properties;
+    // A — Peat deposits
+    if (peatMatches.length > 0) {
 
         html += `
-            <hr>
-            <b>Protected area</b><br>
-            Name: ${safeValue(p.NAME)}<br>
-            Category: ${safeValue(p.CATEGORY)}<br>
-            Natura 2000: ${safeValue(p.NATURA_STA)}<br>
-            Legal Act: ${safeValue(p.LEGAL_ACT)}
+            <h3 class="popup-heading peat-heading">
+                Peat deposits (${peatMatches.length})
+            </h3>
         `;
-    });
 
-    return html || "<hr>No additional information found.";
+        peatMatches.forEach(feature => {
+            const p = feature.properties;
+
+            html += `
+                <div class="popup-card peat-card">
+                    <div class="popup-name">
+                        ${safeValue(p.nosaukums)}
+                    </div>
+
+                    <div class="popup-field">
+                        <span>Deposit number</span>
+                        <strong>${safeValue(p.numurs)}</strong>
+                    </div>
+
+                    <div class="popup-field">
+                        <span>Category</span>
+                        <strong>${safeValue(p.kategorija)}</strong>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // B — Protected areas
+    if (protectedMatches.length > 0) {
+
+        html += `
+            <h3 class="popup-heading protected-heading">
+                Protected areas (${protectedMatches.length})
+            </h3>
+        `;
+
+        protectedMatches.forEach(feature => {
+            const p = feature.properties;
+
+            html += `
+                <div class="popup-card protected-card">
+                    <div class="popup-name">
+                        ${safeValue(p.NAME)}
+                    </div>
+
+                    <div class="popup-field">
+                        <span>Category</span>
+                        <strong>${safeValue(p.CATEGORY)}</strong>
+                    </div>
+
+                    <div class="popup-field">
+                        <span>Natura 2000</span>
+                        <strong>${safeValue(p.NATURA_STA)}</strong>
+                    </div>
+                    <div class="popup-field">
+                        <span>Legal Act</span>
+                        <strong>${safeValue(p.LEGAL_ACT)}/strong>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    if (!peatMatches.length && !protectedMatches.length) {
+        html += `<p>No additional information found.</p>`;
+    }
+
+    html += `
+        <div class="popup-note">
+            Source features at the selected location.
+        </div>
+    </div>`;
+
+    return html;
 }

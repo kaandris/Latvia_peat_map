@@ -88,3 +88,149 @@ body {
         font-size: 12px;
     }
 }
+
+/* Popup container */
+
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+}
+
+.leaflet-popup-content {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Additional information */
+
+.popup-details {
+    margin-top: 12px;
+    border-top: 1px solid #dddddd;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+
+/* Section headings */
+
+.popup-heading {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 14px 0 8px;
+}
+
+.peat-heading {
+    color: #966b28;
+}
+
+.protected-heading {
+    color: #34704d;
+}
+
+
+/* Information cards */
+
+.popup-card {
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.peat-card {
+    background: #faf5e9;
+    border-left: 4px solid #b58a43;
+}
+
+.protected-card {
+    background: #edf5ef;
+    border-left: 4px solid #39805a;
+}
+
+
+/* Feature names */
+
+.popup-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #263238;
+    margin-bottom: 8px;
+}
+
+
+/* Attribute rows */
+
+.popup-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 4px 0;
+    font-size: 12px;
+}
+
+.popup-field span {
+    color: #607066;
+}
+
+.popup-field strong {
+    text-align: right;
+    min-width: 0;
+    font-weight: 500;
+    color: #263238;
+}
+
+
+/* Explanatory note */
+
+.popup-note {
+    font-size: 11px;
+    color: #777777;
+    margin-top: 10px;
+}
+
+header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #f0f3ea;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url("images/purvs.webp");
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+
+    opacity: 0.30;
+}
+
+.home-button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: white;
+    color: #333333;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.home-button:hover {
+    background: #f0f3ea;
+}
+
+.home-button:focus-visible {
+    outline: 2px solid #34704d;
+}
+
+.maptoolkit-logo img {
+    display: block;
+    height: 24px;
+    width: auto;
+}
