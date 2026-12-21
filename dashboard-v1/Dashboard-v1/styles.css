@@ -1,0 +1,279 @@
+/* Page layout and custom map styling. Leaflet's own CSS is in vendor/. */
+:root {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #172b35;
+    background: #f0f3f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-header {
+    padding: 16px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #dfe5e8;
+}
+
+.map-header h1 {
+    margin: 0;
+    font-size: clamp(18px, 2.5vw, 24px);
+    line-height: 1.35;
+    font-weight: 650;
+}
+
+.map-header p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #50636d;
+}
+
+#map {
+    flex: 1;
+    min-height: 0;
+    background: #e8edef;
+}
+
+.map-legend {
+    min-width: 154px;
+    padding: 12px 14px;
+    border: 1px solid #dce3e6;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 12px rgb(23 43 53 / 12%);
+    font: 13px/1.5 system-ui, sans-serif;
+    color: #172b35;
+}
+
+.map-legend strong {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 650;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.legend-swatch {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+    border: 1px solid rgb(0 0 0 / 12%);
+}
+
+.feature-popup {
+    font: 13px/1.7 system-ui, sans-serif;
+}
+
+@media (max-width: 480px) {
+    .map-header {
+        padding: 12px 14px;
+    }
+
+    .map-legend {
+        min-width: 132px;
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}
+
+/* Popup container */
+
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+}
+
+.leaflet-popup-content {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Additional information */
+
+.popup-details {
+    margin-top: 12px;
+    border-top: 1px solid #dddddd;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+
+/* Section headings */
+
+.popup-heading {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 14px 0 8px;
+}
+
+.peat-heading {
+    color: #966b28;
+}
+
+.protected-heading {
+    color: #34704d;
+}
+
+
+/* Information cards */
+
+.popup-card {
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.peat-card {
+    background: #faf5e9;
+    border-left: 4px solid #b58a43;
+}
+
+.protected-card {
+    background: #edf5ef;
+    border-left: 4px solid #39805a;
+}
+
+
+/* Feature names */
+
+.popup-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #263238;
+    margin-bottom: 8px;
+}
+
+
+/* Attribute rows */
+
+.popup-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 4px 0;
+    font-size: 12px;
+}
+
+.popup-field span {
+    color: #607066;
+}
+
+.popup-field strong {
+    text-align: right;
+    min-width: 0;
+    font-weight: 500;
+    color: #263238;
+}
+
+
+/* Explanatory note */
+
+.popup-note {
+    font-size: 11px;
+    color: #777777;
+    margin-top: 10px;
+}
+
+header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #f0f3ea;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url("images/purvs.webp");
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+
+    opacity: 0.40;
+}
+
+.home-button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: white;
+    color: #333333;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.home-button:hover {
+    background: #f0f3ea;
+}
+
+.home-button:focus-visible {
+    outline: 2px solid #34704d;
+}
+
+.maptoolkit-logo img {
+    display: block;
+    height: 24px;
+    width: auto;
+}
+
+/* Dashboard v1: map-first layout with a persistent analytical sidebar. */
+:root { background:#f0f3ea; color:#20332b; }
+.map-header { flex-shrink:0; border-bottom:1px solid #d5dfd4; }
+.dashboard { flex:1; min-height:0; display:flex; flex-direction:column; padding:16px; gap:14px; }
+.summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.metric { background:white; padding:14px 18px; border:1px solid #dce4dc; border-radius:9px; display:flex; flex-direction:column; gap:5px; box-shadow:0 2px 6px #20332b08; }
+.metric span { font-size:13px; font-weight:600; color:#46594e; }
+.metric strong { font-size:clamp(22px,3vw,34px); font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+.metric small { color:#64766a; font-size:12px; }
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(270px,310px); gap:14px; flex:1; min-height:0; }
+#map { min-height:300px; border-radius:9px; border:1px solid #dce4dc; isolation:isolate; }
+.analysis-panel { background:white; border:1px solid #dce4dc; border-radius:9px; padding:18px; overflow:auto; }
+.analysis-panel h2 { font-size:16px; margin:0 0 12px; }
+.analysis-panel label,.analysis-panel legend { font-size:13px; font-weight:600; }
+.analysis-panel select { width:100%; margin:6px 0 16px; padding:10px; font:inherit; font-size:13px; border:1px solid #aebdb1; border-radius:6px; background:white; color:#20332b; }
+.analysis-panel fieldset { border:0; margin:0 0 12px; padding:0; }
+.analysis-panel fieldset label { display:flex; gap:8px; align-items:center; font-weight:400; margin:8px 0; cursor:pointer; }
+.analysis-panel input { accent-color:#34704d; width:16px; height:16px; }
+.swatch { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+.swatch.a { background:#60A5FA; } .swatch.b { background:#FBBF24; } .swatch.overlap { background:#22C55E; }
+#reset { width:100%; font:inherit; font-size:13px; padding:9px; border:1px solid #b7c8b9; border-radius:6px; color:#264e36; background:#f5f8f3; cursor:pointer; }
+#reset:hover { background:#e9f1e7; }
+.analysis-panel hr { border:0; border-top:1px solid #e3e9e3; margin:18px 0; }
+.scope { font-size:12px; color:#607066; margin:0 0 14px; }
+.chart { display:grid; gap:15px; }
+.chart-label { display:flex; justify-content:space-between; gap:8px; font-size:12px; }
+.chart-label strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.chart-track { height:10px; margin-top:5px; border-radius:3px; background:#edf0ed; overflow:hidden; }
+.chart-track > div { height:100%; border-radius:3px; }
+.panel-note,#status { font-size:12px; line-height:1.5; color:#53665a; }
+#status { font-weight:600; }
+@media(max-width:760px) {
+    body {height:auto; min-height:100dvh;}
+    .dashboard {padding:10px; gap:10px;}
+    .summary {gap:6px;}
+    .metric {padding:10px; gap:3px;}
+    .metric strong {font-size:clamp(17px,4vw,27px); overflow-wrap:anywhere;}
+    .metric span,.metric small {font-size:11px;}
+    .workspace {grid-template-columns:1fr; gap:10px;}
+    #map {height:55vh; min-height:360px;}
+    .analysis-panel {overflow:visible;}
+}

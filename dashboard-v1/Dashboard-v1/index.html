@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peat deposit overlap | Latvia Dashboard v1</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css">
+</head>
+<body>
+  <header class="map-header">
+    <h1>Peat deposit overlap in Latvia</h1>
+    <p>Explore peat deposits and protected nature areas by municipality.</p>
+  </header>
+  <main class="dashboard">
+    <section class="summary" aria-label="Area statistics" aria-live="polite">
+      <article class="metric"><span>Total peat deposit area</span><strong id="total-peat">—</strong><small>ha · peat only + overlap</small></article>
+      <article class="metric"><span>Overlapping area</span><strong id="total-overlap">—</strong><small>ha · peat and protected areas</small></article>
+      <article class="metric"><span>Share overlapping</span><strong id="overlap-share">—</strong><small>of total peat deposit area</small></article>
+    </section>
+    <section class="workspace">
+      <div id="map" aria-label="Interactive peat deposit overlap map"></div>
+      <aside class="analysis-panel" aria-label="Dashboard filters and statistics">
+        <h2>Explore by municipality</h2>
+        <label for="municipality">Municipality</label>
+        <select id="municipality" disabled><option value="all">All Latvia</option></select>
+        <fieldset>
+          <legend>Map categories</legend>
+          <label><input type="checkbox" value="A only" checked><span class="swatch a"></span>Peat deposits only</label>
+          <label><input type="checkbox" value="Overlap" checked><span class="swatch overlap"></span>Overlap</label>
+          <label><input type="checkbox" value="B only" checked><span class="swatch b"></span>Protected areas only</label>
+        </fieldset>
+        <button id="reset" type="button" disabled>Reset filters</button>
+        <hr>
+        <h2>Area distribution</h2>
+        <p id="scope" class="scope">All Latvia · hectares</p>
+        <div id="chart" class="chart" role="group" aria-label="Area distribution in hectares"></div>
+        <p class="panel-note">Statistics show all three categories for the selected municipality, even when a category is hidden on the map.</p>
+        <p id="status" role="status">Loading spatial data…</p>
+        <p class="panel-note">Click a polygon to view area and source attributes. Municipality data: supplied novadi layer; source and licence to be confirmed before publication.</p>
+      </aside>
+    </section>
+  </main>
+  <script src="vendor/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
+  <script src="script.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
