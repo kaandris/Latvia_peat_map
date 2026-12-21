@@ -1,0 +1,5 @@
+Input features: 1655 Output features: 1956 Municipalities: 36
+Original area fields (ha): {'A only': 71069.86999999998, 'Overlap': 39092.259999999995, 'B only': 1175945.3600000013}
+Recalculated area (ha): {'A only': 71069.88549302903, 'Overlap': 39092.277937189305, 'B only': 1175945.5418926296}
+Output area (ha): {'A only': 71069.8854930296, 'Overlap': 39092.27793718947, 'B only': 1175945.541859207}
+Outside supplied boundaries (ha): {'A only': 13.665440425459606, 'Overlap': 3.5069455107152585e-05, 'B only': 8159.366566805727}
